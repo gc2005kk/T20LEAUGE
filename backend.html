@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Match Scoring Panel</title>
+
+<style>
+
+/* 🌞 LIGHT THEME */
+body {
+    font-family: Arial;
+    background: #f5f7fa;
+    margin: 0;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #ffffff;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar h2 {
+    color: #1f6feb;
+}
+
+/* CONTAINER */
+.container {
+    padding: 30px;
+}
+
+/* FORM */
+.form-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 350px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.form-box input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+
+button {
+    background: #1f6feb;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #174bb5;
+}
+
+/* SCORE DISPLAY */
+.score-box {
+    margin-top: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>🏏 Scoring Panel</h2>
+</div>
+
+<div class="container">
+
+    <!-- INPUT FORM -->
+    <div class="form-box">
+        <h3>Enter Ball Data</h3>
+
+        <input type="text" id="team" placeholder="Batting Team">
+        <input type="number" id="runs" placeholder="Runs Scored">
+        <select id="extra">
+            <option value="0">No Extra</option>
+            <option value="1">Wide</option>
+            <option value="1">No Ball</option>
+        </select>
+        <select id="wicket">
+            <option value="0">No Wicket</option>
+            <option value="1">Wicket</option>
+        </select>
+
+        <button onclick="addBall()">Add Ball</button>
+    </div>
+
+    <!-- LIVE SCORE -->
+    <div class="score-box">
+        <h3>Live Score</h3>
+        <p id="score">0/0</p>
+        <p id="overs">Overs: 0.0</p>
+    </div>
+
+</div>
+
+<script>
+
+let runs = 0;
+let wickets = 0;
+let balls = 0;
+
+function addBall() {
+    let r = parseInt(document.getElementById("runs").value) || 0;
+    let extra = parseInt(document.getElementById("extra").value);
+    let wicket = parseInt(document.getElementById("wicket").value);
+
+    runs += r + extra;
+    wickets += wicket;
+    balls++;
+
+    let overs = Math.floor(balls / 6) + "." + (balls % 6);
+
+    document.getElementById("score").innerText = runs + "/" + wickets;
+    document.getElementById("overs").innerText = "Overs: " + overs;
+
+    // SAVE TO LOCAL STORAGE
+    localStorage.setItem("score", runs);
+    localStorage.setItem("wickets", wickets);
+    localStorage.setItem("balls", balls);
+}
+
+</script>
+
+</body>
+</html>

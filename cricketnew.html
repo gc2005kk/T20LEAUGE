@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>T20 League</title>
+
+<style>
+
+/* 🔥 GLOBAL */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0d1117;
+    color: #fff;
+}
+
+/* 🔹 NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: #161b22;
+    align-items: center;
+}
+
+.navbar h1 {
+    color: #58a6ff;
+}
+
+.navbar a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #58a6ff;
+}
+
+/* 🔹 HERO */
+.hero {
+    text-align: center;
+    padding: 60px;
+    background: linear-gradient(120deg, #1f6feb, #9333ea);
+}
+
+.hero h2 {
+    font-size: 42px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+/* 🔴 LIVE SCORE */
+.live-box {
+    margin: 30px;
+    padding: 20px;
+    background: #161b22;
+    border-radius: 10px;
+    text-align: center;
+    border: 2px solid #1f6feb;
+}
+
+.live-box h2 {
+    color: #ff4d4d;
+}
+
+#liveScore {
+    font-size: 28px;
+    margin-top: 10px;
+}
+
+/* 🔹 CONTAINER */
+.container {
+    padding: 30px;
+}
+
+/* 🔹 CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #161b22;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    background: #21262d;
+}
+
+/* 🔹 TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background: #1f6feb;
+}
+
+tr:nth-child(even) {
+    background: #161b22;
+}
+
+/* 🔹 FOOTER */
+.footer {
+    text-align: center;
+    padding: 15px;
+    background: #161b22;
+    margin-top: 40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🔹 NAVBAR -->
+<div class="navbar">
+    <h1>T20 League</h1>
+    <div>
+        <a href="#">Home</a>
+        <a href="#">Teams</a>
+        <a href="#">Matches</a>
+        <a href="#">Auction</a>
+        <a href="#">Points</a>
+        <a href="scoring.html">Scoring Panel</a>
+    </div>
+</div>
+
+<!-- 🔹 HERO -->
+<div class="hero">
+    <h2>Ultimate T20 League</h2>
+    <p>Live Matches • Auction • Stats • Teams</p>
+</div>
+
+<!-- 🔴 LIVE SCORE SECTION -->
+<div class="live-box">
+    <h2>🔴 Live Match</h2>
+    <div id="liveScore">Waiting for update...</div>
+</div>
+
+<!-- 🔹 TEAMS -->
+<div class="container">
+    <h2>🏏 Teams</h2>
+    <div class="cards">
+        <div class="card">Arjun Warriors</div>
+        <div class="card">Karthik Kings</div>
+        <div class="card">Vijay Strikers</div>
+        <div class="card">Surya Titans</div>
+        <div class="card">Dinesh Blasters</div>
+        <div class="card">Praveen Chargers</div>
+        <div class="card">Lokesh Lions</div>
+        <div class="card">Hari Hawks</div>
+        <div class="card">Naveen Royals</div>
+        <div class="card">Gokul Giants</div>
+    </div>
+</div>
+
+<!-- 🔹 MATCHES -->
+<div class="container">
+    <h2>📅 Upcoming Matches</h2>
+    <table>
+        <tr>
+            <th>Match</th>
+            <th>Teams</th>
+            <th>Date</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Arjun Warriors vs Karthik Kings</td>
+            <td>May 10</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Vijay Strikers vs Surya Titans</td>
+            <td>May 11</td>
+        </tr>
+    </table>
+</div>
+
+<!-- 🔹 POINTS TABLE -->
+<div class="container">
+    <h2>📊 Points Table</h2>
+    <table>
+        <tr>
+            <th>Team</th>
+            <th>P</th>
+            <th>W</th>
+            <th>L</th>
+            <th>NRR</th>
+            <th>Pts</th>
+        </tr>
+        <tr>
+            <td>Arjun Warriors</td>
+            <td>5</td>
+            <td>4</td>
+            <td>1</td>
+            <td>+1.25</td>
+            <td>8</td>
+        </tr>
+    </table>
+</div>
+
+<!-- 🔹 FOOTER -->
+<div class="footer">
+    © 2026 T20 League | Built by Us 🚀
+</div>
+
+<!-- 🔗 LIVE SCORE SCRIPT -->
+<script>
+
+function loadScore() {
+    let runs = localStorage.getItem("score") || 0;
+    let wickets = localStorage.getItem("wickets") || 0;
+    let balls = localStorage.getItem("balls") || 0;
+
+    let overs = Math.floor(balls / 6) + "." + (balls % 6);
+
+    document.getElementById("liveScore").innerText =
+        runs + "/" + wickets + " (" + overs + " overs)";
+}
+
+// Refresh every second
+setInterval(loadScore, 1000);
+
+</script>
+
+</body>
+</html>
